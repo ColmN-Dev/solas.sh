@@ -1,3 +1,10 @@
+# Build output
+build/
+
+# Core dumps
+core
+core.*
+
 # Prerequisites
 *.d
 
