@@ -2,11 +2,11 @@
 
   <h1>Solas.SH</h1>
 
-  <p>C programs, shell scripts and experiments exploring Unix/Linux internals and systems programming.</p>
+  <p>A Unix-like shell written in C, exploring Unix/Linux internals and systems programming.</p>
 
   <p>
     <img src="https://img.shields.io/badge/Language-C17-A8B9CC?logo=c&logoColor=black" alt="C17">
-    <img src="https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white" alt="Bash">
+    <img src="https://img.shields.io/badge/Compiler-GCC-5B8C5A?logo=gnu&logoColor=white" alt="GCC">
     <img src="https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black" alt="Linux">
     <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License">
   </p>
@@ -19,21 +19,17 @@ Solas.SH is a personal systems programming project focused on C development, Uni
 
 ## About
 
-Solas.SH is a personal learning and development repository focused on understanding C programming, Unix/Linux internals and how command-line environments work under the hood.
+Solas.SH is a Unix-like shell written in C, developed to explore Unix/Linux internals and systems programming.
 
-The project is being developed incrementally, with an emphasis on learning fundamental concepts through practical implementation.
-
-The primary goal is to develop a Unix-like shell written in C, alongside smaller programs and experiments exploring the underlying concepts involved in systems programming.
-
-Topics of exploration include:
+The project focuses on understanding how command-line environments work under the hood, covering topics such as:
 
 - C programming and memory management
 - Processes and process management
 - File descriptors and file operations
 - System calls and signals
 - Shell parsing and command execution
-- Bash scripting and Linux utilities
-- Unix/Linux operating system fundamentals
+- Process creation and execution
+- Input/output redirection and pipelines
 
 ## Repository Structure
 
@@ -87,9 +83,9 @@ bash scripts/<script>.sh
 
 ## Development Philosophy
 
-Solas.SH is developed incrementally, with a focus on understanding C and Unix/Linux systems programming through practical implementation.
+Solas.SH is developed incrementally, with an emphasis on understanding the underlying concepts behind shell development and Unix/Linux systems programming.
 
-The project prioritises readable code, fundamental concepts and learning how things work at a lower level.
+The focus is on writing readable C code, understanding system-level behaviour and building functionality from the ground up.
 
 ## License
 
