@@ -15,60 +15,85 @@
 
 ---
 
-## Overview
+Solas.SH is a personal systems programming project focused on C development, Unix/Linux internals and shell development. Its primary goal is to build a Unix-like shell in C while exploring the concepts and mechanisms behind operating systems.
 
-Solas.SH is a learning repository for C programming, Unix/Linux internals and shell scripting. It holds small programs, utilities and exercises that focus on how things work under the hood: memory, processes, files, signals and the shell.
+## About
 
-## Contents
+Solas.SH is a personal learning and development repository focused on understanding C programming, Unix/Linux internals and how command-line environments work under the hood.
+
+The project is being developed incrementally, with an emphasis on learning fundamental concepts through practical implementation.
+
+The primary goal is to develop a Unix-like shell written in C, alongside smaller programs and experiments exploring the underlying concepts involved in systems programming.
+
+Topics of exploration include:
+
+- C programming and memory management
+- Processes and process management
+- File descriptors and file operations
+- System calls and signals
+- Shell parsing and command execution
+- Bash scripting and Linux utilities
+- Unix/Linux operating system fundamentals
+
+## Repository Structure
 
 | Directory | Description |
 |---|---|
-| `c/` | C programs and exercises |
-| `scripts/` | Bash scripts and utilities |
+| `c/` | C source files, exercises and shell development |
+| `scripts/` | Shell scripts and Linux utilities |
 
-## Requirements
+## Tools & Technologies
 
-- Linux or another Unix-like system
-- GCC
-- GNU Make
-- Bash
-- Git
+The project is primarily developed on Linux using:
+
+- **Operating System:** Arch Linux
+- **Language:** C (C17)
+- **Compiler:** GCC
+- **Build System:** GNU Make
+- **Shell:** Bash
+- **Version Control:** Git
 
 ## Getting Started
 
-**Clone the repository**
+Clone the repository:
 
 ```bash
-git clone https://github.com/ColmN-Dev/Solas.SH.git
-cd Solas.SH
+git clone https://github.com/ColmN-Dev/solas.sh.git
+cd solas.sh
 ```
 
-**Build and run a C program**
+### Compiling C Programs
+
+C programs can be compiled using GCC:
 
 ```bash
-mkdir -p build
-gcc -std=c17 -Wall -Wextra -Wpedantic -g c/<program>.c -o build/<program>
-./build/<program>
+gcc -std=c17 -Wall -Wextra -Wpedantic -g \
+    c/<program>.c -o <program>
 ```
 
-If a directory has a Makefile, run `make` inside it instead.
-
-**Run a shell script**
+Run the resulting executable:
 
 ```bash
-chmod +x scripts/<script>.sh
-./scripts/<script>.sh
+./<program>
 ```
 
-## Conventions
+### Running Shell Scripts
 
-- C code targets C17 and compiles cleanly with `-Wall -Wextra -Wpedantic`
-- Return values are checked and allocated memory is freed
-- Shell scripts start with `#!/usr/bin/env bash` and quote their variables
+Execute a shell script using Bash:
+
+```bash
+bash scripts/<script>.sh
+```
+
+## Development Philosophy
+
+Solas.SH is developed incrementally, with a focus on understanding C and Unix/Linux systems programming through practical implementation.
+
+The project prioritises readable code, fundamental concepts and learning how things work at a lower level.
 
 ## License
 
-Licensed under the MIT License. See [`LICENSE`](LICENSE) for details.
+This project is licensed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
 ---
 
