@@ -6,6 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Language-C17-A8B9CC?logo=c&logoColor=black" alt="C17">
+    <img src="https://img.shields.io/badge/Standard-POSIX-384880" alt="POSIX">
     <img src="https://img.shields.io/badge/Compiler-GCC-5B8C5A?logo=gnu&logoColor=white" alt="GCC">
     <img src="https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black" alt="Linux">
     <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License">
