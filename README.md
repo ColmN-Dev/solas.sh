@@ -2,7 +2,7 @@
 
   <h1>Solas.SH</h1>
 
-  <p>A Unix-like shell written in C, exploring Unix/Linux internals and systems programming.</p>
+  <p>A lightweight Unix-like shell written in C, exploring Unix/Linux internals and systems programming.</p>
 
   <p>
     <img src="https://img.shields.io/badge/Language-C17-A8B9CC?logo=c&logoColor=black" alt="C17">
