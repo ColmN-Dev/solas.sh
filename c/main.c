@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <sys/wait.h>
 
 #define INPUT_MAX 1024
 #define MAX_ARGS 64
@@ -78,6 +80,26 @@ int main(void) {
         if (strcmp(args[0], "exit") == 0) {
             break;
         }
+
+        // Start a child process to execute the command
+        pid_t pid = fork();
+
+        if (pid < 0) {
+            perror("fork failed");
+            continue;
+        }
+
+        if (pid == 0) {
+            // Run the command in the child process
+            execvp(args[0], args);
+
+            // Print an error message if execvp fails
+            fprintf(stderr, "\033[31merror: command not found: %s\033[0m\n", args[0]);
+            _exit(127);
+        }
+
+        // Wait for the child process to finish in the parent process
+        waitpid(pid, NULL, 0);
     }
 
     return 0;
