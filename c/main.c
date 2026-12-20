@@ -3,6 +3,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/wait.h>
+#include <errno.h>
 
 #define INPUT_MAX 1024
 #define MAX_ARGS 64
@@ -79,6 +80,25 @@ int main(void) {
         // Quit the loop if the user types "exit"
         if (strcmp(args[0], "exit") == 0) {
             break;
+        }
+
+        // Change the shell's own directory
+        if (strcmp(args[0], "cd") == 0) {
+            // Use the path given, or the HOME directory if none was given
+            const char *path = args[1];
+            if (path == NULL) {
+                path = getenv("HOME");
+            }
+
+            // Print an error if there is nowhere to go or the path is invalid
+            if (path == NULL) {
+                fprintf(stderr, "\033[31merror: cd: HOME is not set\033[0m\n");
+            } else if (chdir(path) != 0) {
+                fprintf(stderr, "\033[31merror: cd: %s: %s\033[0m\n", path, strerror(errno));
+            }
+
+            // Go back to the prompt without forking
+            continue;
         }
 
         // Start a child process to execute the command
