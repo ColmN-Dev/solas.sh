@@ -8,15 +8,6 @@
 #define INPUT_MAX 1024
 #define MAX_ARGS 64
 
-// Show the built-in commands
-void print_help(void) {
-    printf("solas.sh, version 0.1\n");
-    printf("These shell commands are defined internally. Type 'help' to see this list.\n\n");
-    printf("  cd [dir]   Change directory, or go HOME if no dir is given\n");
-    printf("  exit       Close the shell\n");
-    printf("  help       Show this list\n");
-}
-
 int main(void) {
     // Buffer that holds one line of user input
     char input[INPUT_MAX];
@@ -110,12 +101,6 @@ int main(void) {
             continue;
         }
 
-        // Show the list of built-ins without forking
-        if (strcmp(args[0], "help") == 0) {
-            print_help();
-            continue;
-        }
-
         // Start a child process to execute the command
         pid_t pid = fork();
 
@@ -129,7 +114,7 @@ int main(void) {
             execvp(args[0], args);
 
             // Print an error message if execvp fails
-            fprintf(stderr, "\033[31merror: %s: command not found\033[0m\n", args[0]);
+            fprintf(stderr, "\033[31merror: command not found: %s\033[0m\n", args[0]);
             _exit(127);
         }
 
